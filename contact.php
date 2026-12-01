@@ -9,6 +9,11 @@ const MAX_FILE_BYTES = 10 * 1024 * 1024;  // keep the e-mail deliverable; bigger
 const ALLOWED_EXT = ['pdf', 'ai', 'eps', 'dwg', 'stl', 'step', 'stp', 'obj', 'jpg', 'jpeg', 'png', 'zip'];
 const MIN_SECONDS_BETWEEN_SENDS = 30;
 const TYPE_OPTIONS_MAX = 80;
+const MIN_FILL_SECONDS = 4;
+const MAX_LINKS = 2;
+// Typical cold-spam vocabulary; a match only tags the subject, the message is still delivered.
+const SPAM_WORDS = ['seo', 'backlink', 'guest post', 'crypto', 'bitcoin', 'casino', 'viagra', 'loan', 'forex trading',
+                    'rank your website', 'first page of google', 'web traffic', 'lead generation', 'unsubscribe'];
 
 $wantsJson = stripos($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') !== false;
 
@@ -36,8 +41,17 @@ function field(string $name, int $max = 200): string {
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') finish(false, 'method');
 
-// Honeypot: real visitors never see this field.
+// Bot traps. Bots are told "success" so they don't adapt; real visitors never trip these.
+// 1. Honeypot: real visitors never see this field.
 if (field('website') !== '') finish(true);
+// 2. The page's script adds the seconds spent on the page: bots posting directly don't run it,
+//    and a human can't fill the form in under MIN_FILL_SECONDS.
+$elapsed = (int)($_POST['elapsed'] ?? -1);
+if ($elapsed < MIN_FILL_SECONDS) finish(true);
+// 3. The post must come from a tagada.be page (Origin is always sent by fetch; Referer as fallback).
+$source = $_SERVER['HTTP_ORIGIN'] ?? $_SERVER['HTTP_REFERER'] ?? '';
+$sourceHost = preg_replace('/^www\./', '', (string)parse_url($source, PHP_URL_HOST));
+if ($sourceHost !== 'tagada.be') finish(true);
 
 // Light per-IP rate limit.
 $stamp = sys_get_temp_dir() . '/tagada_form_' . md5($_SERVER['REMOTE_ADDR'] ?? '');
@@ -68,8 +82,19 @@ if (!empty($_FILES['fichier']) && $_FILES['fichier']['error'] !== UPLOAD_ERR_NO_
     $attachment = ['name' => $safeName, 'data' => file_get_contents($f['tmp_name'])];
 }
 
+// Content that looks like cold spam is still delivered, but tagged so a mail filter can sort it.
+function looksLikeSpam(string ...$texts): bool {
+    $all = mb_strtolower(implode(' ', $texts));
+    if (preg_match_all('~https?://|www\.~', $all) > MAX_LINKS) return true;
+    if (preg_match('/[\p{Cyrillic}\p{Han}\p{Hangul}\p{Thai}]/u', $all)) return true;
+    foreach (SPAM_WORDS as $word) {
+        if (preg_match('/\b' . preg_quote($word, '/') . '\b/u', $all)) return true;
+    }
+    return false;
+}
+
 $who = trim("$prenom $nom") ?: $email;
-$subject = 'Demande via le site — ' . $who;
+$subject = (looksLikeSpam($prenom, $nom, $message) ? '[Spam probable] ' : '') . 'Demande via le site — ' . $who;
 $body = "Nouvelle demande reçue via tagada.be\n\n"
       . "Nom : $prenom $nom\n"
       . "Email : $email\n"

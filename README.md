@@ -8,7 +8,7 @@ Site statique en HTML/CSS/JS pur (pas de framework, pas de build), hébergé che
 
 - **Automatique** : chaque push sur `main` déclenche `.github/workflows/deploy-onecom.yml`, qui envoie le site sur one.com en SFTP. Il faut les secrets du dépôt `ONECOM_SFTP_HOST`, `ONECOM_SFTP_USER`, `ONECOM_SFTP_PASSWORD` (et `ONECOM_SFTP_DIR` si le site n'est pas dans le dossier de connexion) ; tant qu'ils manquent, le job ne fait rien.
 - **Manuelle** : `python3 scripts/build-deploy.py` rassemble dans `_mise-en-ligne/tagada.be/` uniquement les fichiers utilisés par le site (pages, `.htaccess`, `contact.php`, images référencées…), à déposer à la racine du site.
-- **Formulaire** : `contact.php` (PHP `mail()` one.com) envoie les demandes à info@tagada.be, fichiers joints jusqu'à 10 Mo.
+- **Formulaire** : `contact.php` (PHP `mail()` one.com) envoie les demandes à info@tagada.be, fichiers joints jusqu'à 10 Mo. Anti-spam sans captcha : champ piège invisible, temps de remplissage minimal envoyé par le script de la page (`elapsed`, 4 s), envoi obligatoirement depuis tagada.be, 1 envoi / 30 s par IP ; les robots reçoivent un faux « succès ». Les messages au contenu suspect (liens multiples, alphabets cyrillique/asiatiques, vocabulaire SEO/crypto…) arrivent avec l'objet préfixé `[Spam probable]`.
 - **Redirections** (`.htaccess`) : https + domaine sans www, anciennes pages `/Tagada/...` → nouvelles pages.
 
 ## Contexte
