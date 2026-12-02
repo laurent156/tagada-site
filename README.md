@@ -57,9 +57,16 @@ Un bandeau de consentement (accepter/refuser) est présent sur toutes les pages,
 
 Événements suivis en plus des pages vues : `generate_lead` (formulaire de contact envoyé), `clic_telephone`, `clic_email` (fonction `tagadaTrack`). Penser à passer la conservation des données à 14 mois dans GA (Admin → Collecte et conservation des données → Conservation des données) et à marquer `generate_lead` comme événement clé.
 
-## Reste à faire avant mise en production
+## Reste à faire
 
+Le site est en ligne sur tagada.be depuis le 11 novembre 2026 (formulaire, redirections de l'ancien site, Google Analytics, Search Console et sitemap en place).
+
+- **Google Analytics** : passer la conservation des données à 14 mois, marquer `generate_lead` comme événement clé, ajouter un second administrateur.
+- **Search Console** : vérifier les rapports Pages et Sitemaps (les anciennes URL `/Tagada/…` disparaîtront de Google au fil des redirections).
+- **Ancienne copie GitHub Pages** : désactiver laurent156.github.io/tagada-site pour éviter le contenu en double.
+- **Fiche Google Business Profile** : créer ou mettre à jour la fiche Tagada (adresse, horaires, lien vers tagada.be).
 - **Showreel** : le panneau vidéo du hero référence `showreel-tagada.mp4`, absent du repo — à ajouter (l'image `hero-video-panel.jpg` sert de poster en attendant).
 - **Réseaux sociaux** : les liens Facebook / Instagram / LinkedIn du footer sont masqués (commentés dans le HTML de chaque page) en attendant les vraies URL.
 - **Galerie EN/NL** : `realisations.html` n'existe qu'en français ; sur mobile, les accueils EN/NL ont à la place un bouton « Show all / Toon alle » qui déplie les 20 pièces.
 - **Textes** : les sections Savoir-faire / Atelier et les réponses de la FAQ sont une proposition éditoriale, à valider avec l'équipe Tagada.
+- **Spam** : si des messages indésirables passent encore malgré les protections du formulaire, ajouter Cloudflare Turnstile (captcha invisible gratuit).
