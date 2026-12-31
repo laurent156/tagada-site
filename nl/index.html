@@ -396,30 +396,13 @@ body.menu-open{ overflow:hidden; }
 .cta-actions{ margin-top:32px; display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
 
 /* ---------- Contact ---------- */
-.contact-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:80px; }
-.field{ margin-bottom:20px; }
-.field label{ display:block; font-family:var(--font-body); font-weight:600; font-size:14px; margin-bottom:8px; color:var(--on-dark-60); }
-.field input, .field select, .field textarea{ width:100%; background:rgba(244,241,237,.06); border:1px solid var(--on-dark-15); border-radius:var(--radius-md); padding:13px 16px; font-family:var(--font-body); font-size:15px; color:var(--on-dark); transition:border-color .3s var(--ease); }
-.field input:focus, .field select:focus, .field textarea:focus{ outline:none; border-color:var(--accent); }
-.field textarea{ resize:vertical; min-height:110px; }
-.row2{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
-.radios{ display:grid; grid-template-columns:1fr 1fr; gap:12px 20px; margin-top:8px; }
-.radio-opt{ display:flex; align-items:center; gap:10px; font-size:15px; }
-.radio-opt input{ width:18px; height:18px; accent-color:var(--accent); }
-.check-opt{ display:flex; align-items:center; gap:10px; font-size:14px; color:var(--on-dark-60); margin:8px 0 24px; }
-.form-hp{ position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden; }
-.file-hint{ margin-top:6px; font-size:13px; color:var(--on-dark-60); }
-.form-status{ margin-top:16px; font-size:15px; line-height:1.5; }
-.form-status.is-ok{ color:var(--on-dark); }
-.form-status.is-error{ color:#ff8a8a; }
-.check-opt input{ width:18px; height:18px; accent-color:var(--accent); }
-.contact-info{ display:flex; flex-direction:column; gap:36px; }
+.contact-info{ display:grid; grid-template-columns:repeat(3,1fr); gap:48px; }
 .info-block{ display:flex; gap:16px; }
 .info-block .ic{ width:28px; height:28px; color:var(--accent); flex-shrink:0; }
 .info-block h4{ font-size:18px; margin-bottom:4px; }
 .info-block p{ font-size:15px; color:var(--on-dark-60); line-height:1.5; }
 .info-block a{ font-size:15px; text-decoration:underline; text-underline-offset:3px; }
-@media (max-width:900px){ .contact-grid{ grid-template-columns:1fr; gap:48px; } .row2, .radios{ grid-template-columns:1fr; } }
+@media (max-width:900px){ .contact-info{ grid-template-columns:1fr; gap:36px; } }
 
 /* ---------- Footer ---------- */
 .footer-cols{ display:flex; gap:80px; flex-wrap:wrap; }
@@ -1033,50 +1016,9 @@ body.menu-open{ overflow:hidden; }
     <div class="section-head" data-reveal-group>
       <div class="eyebrow on-dark reveal-io">Contact</div>
       <h2 class="reveal-io" style="color:var(--on-dark);">Een briefing, een 3D-bestand of een idee om te fabriceren?</h2>
-      <p class="reveal-io" style="color:var(--on-dark-60);">Stuur ons uw visuals of technische randvoorwaarden. Wij onderzoeken de haalbaarheid van uw project en antwoorden binnen 24 tot 48u.</p>
+      <p class="reveal-io" style="color:var(--on-dark-60);">Stuur ons per e-mail uw visuals of technische randvoorwaarden. Wij onderzoeken de haalbaarheid van uw project en antwoorden binnen 24 tot 48u.</p>
     </div>
     <div class="contact-grid" data-reveal-group>
-      <form id="contactForm" class="reveal-io" action="../contact.php" method="post" enctype="multipart/form-data">
-        <input type="hidden" name="lang" value="nl">
-        <div class="form-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-        <div class="row2">
-          <div class="field"><label for="f-prenom">Voornaam</label><input id="f-prenom" name="prenom" type="text" placeholder="Camille"></div>
-          <div class="field"><label for="f-nom">Naam</label><input id="f-nom" name="nom" type="text" placeholder="Dupont"></div>
-        </div>
-        <div class="row2">
-          <div class="field"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" required placeholder="u@voorbeeld.com"></div>
-          <div class="field"><label for="f-tel">Telefoon</label><input id="f-tel" name="telephone" type="tel" placeholder="+32 ..."></div>
-        </div>
-        <div class="field">
-          <label for="f-type">Type project</label>
-          <select id="f-type" name="type">
-            <option value="">Selecteer…</option>
-            <option>Uithangborden In &amp; Out</option>
-            <option>POS</option>
-            <option>Decors</option>
-            <option>Visuele signalisatie</option>
-            <option>Andere</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Wat heeft u nodig?</label>
-          <div class="radios">
-            <label class="radio-opt"><input type="radio" name="besoin" value="Event">Event</label>
-            <label class="radio-opt"><input type="radio" name="besoin" value="Etalage">Etalage</label>
-            <label class="radio-opt"><input type="radio" name="besoin" value="Uithangbord">Uithangbord</label>
-            <label class="radio-opt"><input type="radio" name="besoin" value="Beurs">Beurs</label>
-            <label class="radio-opt"><input type="radio" name="besoin" value="Stand">Stand</label>
-            <label class="radio-opt"><input type="radio" name="besoin" value="Andere">Andere</label>
-          </div>
-        </div>
-        <div class="field"><label for="f-message">Bericht</label><textarea id="f-message" name="message" placeholder="Uw bericht…"></textarea></div>
-        <div class="field"><label for="f-fichier">Bestand (briefing, plan, 3D-visual…)</label><input id="f-fichier" name="fichier" type="file" accept=".pdf,.ai,.eps,.dwg,.stl,.step,.stp,.obj,.jpg,.jpeg,.png,.zip"><p class="file-hint">Max. 10 MB. Grotere bestanden: plak een WeTransfer-link in uw bericht.</p></div>
-        <label class="check-opt"><input type="checkbox" name="consentement" required><span>Ik ga akkoord dat mijn gegevens verwerkt worden volgens het <a href="confidentialite.html" style="text-decoration:underline;">privacybeleid</a>.</span></label>
-        <button class="btn-primary" type="submit">Stuur mijn briefing naar het atelier
-          <span class="icon-slide"><svg class="ic-a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg><svg class="ic-b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
-        </button>
-        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-      </form>
       <div class="contact-info">
         <div class="info-block reveal-io">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg>
@@ -1141,35 +1083,6 @@ function filterPortfolio(cat, btn){
   applyPortfolioFilter(cat);
 }
 applyPortfolioFilter('all');
-
-/* Contact form: posts to contact.php (PHP mail() on one.com) and shows the result inline. */
-(function(){
-  var form = document.getElementById('contactForm');
-  var status = document.getElementById('formStatus');
-  var MAX_FILE_BYTES = 10 * 1024 * 1024;
-  var pageLoadedAt = Date.now();
-  var MSG = { sending: "Bezig met verzenden…", ok: "Bedankt! Uw aanvraag is goed aangekomen in het atelier. We antwoorden u snel.", err: "Verzenden mislukt. Probeer opnieuw of mail ons op info@tagada.be.", size: "Het bestand is groter dan 10 MB: stuur het via WeTransfer en plak de link in uw bericht." };
-  function show(text, kind){ status.textContent = text; status.className = 'form-status' + (kind ? ' is-' + kind : ''); }
-  var sent = new URLSearchParams(location.search).get('envoi');
-  if (sent) show(sent === 'ok' ? MSG.ok : MSG.err, sent === 'ok' ? 'ok' : 'error');
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var file = form.querySelector('#f-fichier').files[0];
-    if (file && file.size > MAX_FILE_BYTES) { show(MSG.size, 'error'); return; }
-    var btn = form.querySelector('button[type=submit]');
-    btn.disabled = true; show(MSG.sending);
-    var data = new FormData(form);
-    data.append('elapsed', Math.round((Date.now() - pageLoadedAt) / 1000)); // anti-spam: bots don't run this
-    fetch(form.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
-      .then(function(r){ return r.json().catch(function(){ return { success: false }; }); })
-      .then(function(res){
-        if (res.success) { form.reset(); show(MSG.ok, 'ok'); tagadaTrack('generate_lead', { form: 'contact' }); }
-        else show(res.error === 'file_size' ? MSG.size : MSG.err, 'error');
-      })
-      .catch(function(){ show(MSG.err, 'error'); })
-      .then(function(){ btn.disabled = false; });
-  });
-})();
 
 function toggleMenu(open){
   document.getElementById('menuOverlay').classList.toggle('is-open', open);

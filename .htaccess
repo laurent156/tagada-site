@@ -14,6 +14,9 @@ RewriteRule ^(.*)$ https://tagada.be/$1 [R=301,L]
 # Old site (iWeb, /Tagada/...) -> new pages
 RewriteRule ^Tagada/(Lettering|POS|Spectacular|Visual)\.html$ https://tagada.be/realisations.html [R=301,L,NC]
 RewriteRule ^Tagada(/.*)?$ https://tagada.be/ [R=301,L,NC]
+
+# The contact form was removed (spam): the old handler, still on the server, answers 410 Gone.
+RewriteRule ^contact\.php$ - [G,L,NC]
 </IfModule>
 
 # Browser caching: images and fonts change rarely, pages always revalidate

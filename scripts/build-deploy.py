@@ -10,7 +10,7 @@ import shutil
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SERVER_FILES = ['.htaccess', 'contact.php', 'robots.txt', 'sitemap.xml', 'llms.txt', 'site.webmanifest',
+SERVER_FILES = ['.htaccess', 'robots.txt', 'sitemap.xml', 'llms.txt', 'site.webmanifest',
                 'favicon.ico', 'favicon-16.png', 'favicon-32.png', 'favicon-192.png', 'favicon-512.png',
                 'apple-touch-icon.png']
 ASSET_REF = re.compile(r'(?:src|href|content|poster)="([^"#?]+)"|url\(["\']?([^)"\'?#]+)')

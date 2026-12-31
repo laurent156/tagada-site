@@ -18,11 +18,11 @@ Site vitrine statique de Tagada SRL (atelier polystyrène et Forex, Forest, Brux
 
 - HTML/CSS/JS pur, sans build. Français à la racine, anglais dans `en/`, néerlandais dans `nl/`. Toute modification de contenu se fait dans les 3 langues (sauf `realisations.html`, qui n'existe qu'en français).
 - `scripts/build-deploy.py` sélectionne les fichiers envoyés en ligne : un nouveau fichier utilisé par le site doit y être pris en compte.
-- Formulaire : `contact.php` (PHP `mail()` vers info@tagada.be) avec anti-spam (champ piège, champ `elapsed` ajouté par le script des pages d'accueil, contrôle d'origine). Si on modifie le script du formulaire, garder l'envoi de `elapsed`.
+- Pas de formulaire de contact (retiré en décembre 2026 à cause du spam) : contact par info@tagada.be et téléphone. `/contact.php` répond 410 via `.htaccess` ; ne pas le remettre sans protection anti-spam sérieuse (Cloudflare Turnstile, par exemple).
 - Google Analytics (G-HF92ERQL9P) ne se charge qu'après consentement cookies.
 
 ## Pièges connus
 
 - macOS ne distingue pas majuscules et minuscules dans les noms de fichiers, le serveur oui. Pour renommer `Logo-x.png` en `logo-x.png`, passer par un nom temporaire, sinon git garde l'ancien nom et l'image casse en ligne.
 - one.com limite les requêtes rapides (erreur 429) : espacer les vérifications automatiques du site en ligne.
-- En local, prévisualiser avec `python3 -m http.server` (pas de PHP local : le formulaire ne s'envoie pas en local).
+- En local, prévisualiser avec `python3 -m http.server`.
